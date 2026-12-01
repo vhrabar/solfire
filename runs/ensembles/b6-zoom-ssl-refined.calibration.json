@@ -1,0 +1,53 @@
+{
+  "threshold": 0.375,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.675,
+  "pq": 0.4598580847515591,
+  "tp": 5308,
+  "fp": 2292,
+  "fn": 2891,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "variants": [
+    "base"
+  ],
+  "checkpoints": [
+    "runs/full_ssl/c02_full-lovasz-ssl-r34_seed1/best.pt",
+    "runs/full/c04_full-lovasz-mitb2_seed1/best.pt",
+    "runs/full/c06_full-lovasz-hrnet32_seed1/best.pt",
+    "runs/full_zoom/c01_full-zoom-hrnet32_seed1/best.pt"
+  ],
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/zoom/fold0.pt",
+      "runs/refiner/zoom/fold1.pt",
+      "runs/refiner/zoom/fold2.pt",
+      "runs/refiner/zoom/fold3.pt",
+      "runs/refiner/zoom/fold4.pt"
+    ],
+    "proposal_threshold": 0.375,
+    "proposal_offset": -1,
+    "context": 1.5,
+    "threshold": 0.5,
+    "min_score": 0.32,
+    "pq": 0.46635390251132774,
+    "nested_pq": 0.4654586264239807
+  },
+  "note": "The four models of final with the four flips at 25 % overlap instead of D4 TTA, the crop refiner and barb growth. The cuts come from the pooled out-of-fold maps of the five-fold system.",
+  "precision": "fp16",
+  "skip_dark": true,
+  "barbs": {
+    "contrast": 0.05,
+    "ridge": 0.025,
+    "band": 20,
+    "min_ratio": 4.0,
+    "max_width": 4.0
+  }
+}

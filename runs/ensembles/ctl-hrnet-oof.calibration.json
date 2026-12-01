@@ -1,0 +1,37 @@
+{
+  "threshold": 0.375,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.675,
+  "pq": 0.45307644578777057,
+  "tp": 5352,
+  "fp": 2531,
+  "fn": 2847,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "checkpoints": [
+    "runs/finetune_hrnet/c01_lovasz-hrnet32-fold0_seed1/best.pt",
+    "runs/finetune_hrnet/c02_lovasz-hrnet32-fold1_seed1/best.pt",
+    "runs/finetune_hrnet/c03_lovasz-hrnet32-fold2_seed1/best.pt",
+    "runs/finetune_hrnet/c04_lovasz-hrnet32-fold3_seed1/best.pt",
+    "runs/finetune_hrnet/c05_lovasz-hrnet32-fold4_seed1/best.pt"
+  ],
+  "precision": "fp16",
+  "skip_dark": true,
+  "variants": [
+    "base"
+  ],
+  "barbs": {
+    "contrast": 0.05,
+    "ridge": 0.025,
+    "band": 20,
+    "min_ratio": 4.0,
+    "max_width": 4.0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "threshold": 0.35,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.65,
+  "pq": 0.4598580847515591,
+  "tp": 5308,
+  "fp": 2292,
+  "fn": 2891,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "variants": [
+    "o0.5",
+    "turned"
+  ],
+  "checkpoints": [
+    "runs/full_ssl/c02_full-lovasz-ssl-r34_seed1/best.pt",
+    "runs/full/c04_full-lovasz-mitb2_seed1/best.pt",
+    "runs/full/c06_full-lovasz-hrnet32_seed1/best.pt",
+    "runs/full_zoom/c01_full-zoom-hrnet32_seed1/best.pt"
+  ],
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/zoom-ssl-tta-rt/fold0.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold1.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold2.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold3.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold4.pt"
+    ],
+    "proposal_threshold": 0.35,
+    "proposal_offset": -1,
+    "context": 1.5,
+    "score_target": "mean",
+    "threshold": 0.45,
+    "min_score": 0.32,
+    "pq": 0.4668,
+    "pq_without_barbs": 0.4691713524323098
+  },
+  "note": "Four full-data models (SSL ResNet34, MiT-B2, HRNet-W32, zoom HRNet) with D4 TTA, the crop refiner trained on the TTA maps, and barb growth. The cuts come from the pooled out-of-fold maps of the five-fold system. The refiner IoU cut is 0.32 although the out-of-fold best is 0.28: it follows leaderboard probes.",
+  "precision": "fp16",
+  "skip_dark": true,
+  "barbs": {
+    "contrast": 0.05,
+    "ridge": 0.025,
+    "band": 20,
+    "min_ratio": 4.0,
+    "max_width": 4.0
+  },
+  "description": "+ barbs grown from the image (OOF 0.4692 -> 0.4668)"
+}

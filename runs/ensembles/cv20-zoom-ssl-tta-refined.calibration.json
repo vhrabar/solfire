@@ -1,0 +1,59 @@
+{
+  "threshold": 0.35,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.65,
+  "pq": 0.461079798929714,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "variants": [
+    "o0.5",
+    "turned"
+  ],
+  "checkpoints": [
+    "runs/finetune_mitb2/c01_lovasz-mitb2-fold0_seed1/best.pt",
+    "runs/finetune_mitb2/c02_lovasz-mitb2-fold1_seed1/best.pt",
+    "runs/finetune_mitb2/c03_lovasz-mitb2-fold2_seed1/best.pt",
+    "runs/finetune_mitb2/c04_lovasz-mitb2-fold3_seed1/best.pt",
+    "runs/finetune_mitb2/c05_lovasz-mitb2-fold4_seed1/best.pt",
+    "runs/finetune_hrnet/c01_lovasz-hrnet32-fold0_seed1/best.pt",
+    "runs/finetune_hrnet/c02_lovasz-hrnet32-fold1_seed1/best.pt",
+    "runs/finetune_hrnet/c03_lovasz-hrnet32-fold2_seed1/best.pt",
+    "runs/finetune_hrnet/c04_lovasz-hrnet32-fold3_seed1/best.pt",
+    "runs/finetune_hrnet/c05_lovasz-hrnet32-fold4_seed1/best.pt",
+    "runs/finetune_zoom_hrnet/c01_zoom-hrnet32-fold0_seed1/best.pt",
+    "runs/finetune_zoom_hrnet/c02_zoom-hrnet32-fold1_seed1/best.pt",
+    "runs/finetune_zoom_hrnet/c03_zoom-hrnet32-fold2_seed1/best.pt",
+    "runs/finetune_zoom_hrnet/c04_zoom-hrnet32-fold3_seed1/best.pt",
+    "runs/finetune_zoom_hrnet/c05_zoom-hrnet32-fold4_seed1/best.pt",
+    "runs/finetune_ssl/c01_lovasz-ssl-r34-fold0_seed1/best.pt",
+    "runs/finetune_ssl/c02_lovasz-ssl-r34-fold1_seed1/best.pt",
+    "runs/finetune_ssl/c03_lovasz-ssl-r34-fold2_seed1/best.pt",
+    "runs/finetune_ssl/c04_lovasz-ssl-r34-fold3_seed1/best.pt",
+    "runs/finetune_ssl/c05_lovasz-ssl-r34-fold4_seed1/best.pt"
+  ],
+  "restored": "pq exact (transcript); threshold/offset/min_score from final (refiner proposal cut 0.35 / -1); tp/fp/fn unknown; member order as printed (mitb2, hrnet, zoom, ssl); refiner cut 0.45 / 0.28, pq 0.4700 and nested 0.4691 rounded (paper Table 3)",
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/zoom-ssl-tta-rt/fold0.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold1.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold2.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold3.pt",
+      "runs/refiner/zoom-ssl-tta-rt/fold4.pt"
+    ],
+    "proposal_threshold": 0.35,
+    "proposal_offset": -1,
+    "context": 1.5,
+    "score_target": "mean",
+    "threshold": 0.45,
+    "min_score": 0.28,
+    "pq": 0.47,
+    "nested_pq": 0.4691
+  }
+}

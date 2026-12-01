@@ -1,0 +1,54 @@
+{
+  "threshold": 0.375,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.675,
+  "pq": 0.4593577008474277,
+  "tp": 5278,
+  "fp": 2233,
+  "fn": 2921,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "variants": [
+    "base"
+  ],
+  "checkpoints": [
+    "runs/finetune/c06_lovasz-fold0_seed1/best.pt",
+    "runs/finetune/c07_lovasz-fold1_seed1/best.pt",
+    "runs/finetune/c08_lovasz-fold2_seed1/best.pt",
+    "runs/finetune/c09_lovasz-fold3_seed1/best.pt",
+    "runs/finetune/c10_lovasz-fold4_seed1/best.pt",
+    "runs/finetune_mitb2/c01_lovasz-mitb2-fold0_seed1/best.pt",
+    "runs/finetune_mitb2/c02_lovasz-mitb2-fold1_seed1/best.pt",
+    "runs/finetune_mitb2/c03_lovasz-mitb2-fold2_seed1/best.pt",
+    "runs/finetune_mitb2/c04_lovasz-mitb2-fold3_seed1/best.pt",
+    "runs/finetune_mitb2/c05_lovasz-mitb2-fold4_seed1/best.pt",
+    "runs/finetune_hrnet/c01_lovasz-hrnet32-fold0_seed1/best.pt",
+    "runs/finetune_hrnet/c02_lovasz-hrnet32-fold1_seed1/best.pt",
+    "runs/finetune_hrnet/c03_lovasz-hrnet32-fold2_seed1/best.pt",
+    "runs/finetune_hrnet/c04_lovasz-hrnet32-fold3_seed1/best.pt",
+    "runs/finetune_hrnet/c05_lovasz-hrnet32-fold4_seed1/best.pt"
+  ],
+  "restored": "refiner block exact (= lite); 5 fold refiners runs/refiner/r34",
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/r34/fold0.pt",
+      "runs/refiner/r34/fold1.pt",
+      "runs/refiner/r34/fold2.pt",
+      "runs/refiner/r34/fold3.pt",
+      "runs/refiner/r34/fold4.pt"
+    ],
+    "proposal_threshold": 0.375,
+    "proposal_offset": -1,
+    "threshold": 0.45,
+    "min_score": 0.28,
+    "pq": 0.4637371024603386,
+    "nested_pq": 0.46282797088536076
+  }
+}

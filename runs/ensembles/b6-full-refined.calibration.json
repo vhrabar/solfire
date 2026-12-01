@@ -1,0 +1,42 @@
+{
+  "threshold": 0.375,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.675,
+  "pq": 0.4593577008474277,
+  "tp": 5278,
+  "fp": 2233,
+  "fn": 2921,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "variants": [
+    "base"
+  ],
+  "checkpoints": [
+    "runs/full/c02_full-lovasz-r34_seed1/best.pt",
+    "runs/full/c04_full-lovasz-mitb2_seed1/best.pt",
+    "runs/full/c06_full-lovasz-hrnet32_seed1/best.pt"
+  ],
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/r34/fold0.pt",
+      "runs/refiner/r34/fold1.pt",
+      "runs/refiner/r34/fold2.pt",
+      "runs/refiner/r34/fold3.pt",
+      "runs/refiner/r34/fold4.pt"
+    ],
+    "proposal_threshold": 0.375,
+    "proposal_offset": -1,
+    "threshold": 0.45,
+    "min_score": 0.28,
+    "pq": 0.4637371024603386,
+    "nested_pq": 0.46282797088536076
+  },
+  "restored": "cv15-hrnet-fine-oof-refined with the three runs/full checkpoints (fp32, before the fp16 file)"
+}

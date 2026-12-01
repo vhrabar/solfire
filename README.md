@@ -4,7 +4,7 @@
 [![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg?style=flat-square)](pyproject.toml)
 [![DOI](https://zenodo.org/badge/1318428092.svg)](https://doi.org/10.5281/zenodo.24232262)
 
-SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). It is a solution to the
+SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). It is the 3rd place (judged) solution to the
 [IEEE BigData Cup 2026 — Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026)
 challenge. One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
 observations with several records, so each change is judged against a matching control on pooled out-of-fold maps.

@@ -11,6 +11,7 @@ import torch.nn.functional as F
 from scipy import ndimage
 from torch import Tensor, nn
 
+from ..networks.checkpoint import load_checkpoint
 from ..networks.pretrained import IMAGENET_MEAN, IMAGENET_STD
 from .postprocess import apply_offset, connected_components
 from .tiling import PRECISIONS
@@ -315,7 +316,7 @@ def load_refiner(path, device) -> Refiner:
     :param device: Device to place it on
     :return: The refiner in eval mode
     """
-    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    checkpoint = load_checkpoint(path)
     model = Refiner(encoder=checkpoint.get("encoder", "resnet34"), encoder_weights=None)
     model.load_state_dict(checkpoint["state_dict"])
     return model.to(device).eval()

@@ -153,7 +153,7 @@ def pq_from_counts(matched_iou, tp, fp, fn) -> float:
     :return: Panoptic Quality in ``[0, 1]``, ``0`` when there is nothing to score
     """
     denominator = tp + 0.5 * fp + 0.5 * fn
-    return matched_iou / denominator if denominator else 0.0
+    return float(matched_iou / denominator) if denominator else 0.0
 
 
 def panoptic_quality(overlaps) -> float:

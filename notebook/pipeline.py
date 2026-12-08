@@ -733,7 +733,7 @@ def load_model(path) -> tuple[nn.Module, dict]:
     :param path: Checkpoint file
     :return: Tuple of (model in eval mode on DEVICE, checkpoint without the weights)
     """
-    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     config = checkpoint["model_config"]
     model = Pretrained(config["decoder"], config["encoder"])
     model.load_state_dict(checkpoint.pop("model_state"))
@@ -1457,7 +1457,7 @@ class Refiner(nn.Module):
 
 def load_refiner(path) -> Refiner:
     model = Refiner()
-    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=False)["state_dict"])
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True)["state_dict"])
     return model.to(DEVICE).eval()
 
 

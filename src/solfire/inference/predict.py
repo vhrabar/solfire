@@ -9,7 +9,7 @@ import torch.nn.functional as F
 from PIL import Image
 from tqdm import tqdm
 
-from ..networks import ARCHITECTURES
+from ..networks import ARCHITECTURES, load_checkpoint
 from .barbs import grow_barbs
 from .postprocess import encode_rle, instances_from_labels, keep_labels, label_instances
 from .refiner import refine_observation
@@ -23,7 +23,7 @@ def load_model(checkpoint_path, device) -> tuple[torch.nn.Module, dict]:
     :param device: Device to place the model on
     :return: Tuple of (model in eval mode, checkpoint metadata)
     """
-    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    checkpoint = load_checkpoint(checkpoint_path, device)
     arch = checkpoint.get("arch", "unet")
     if arch not in ARCHITECTURES:
         raise ValueError(

@@ -1,3 +1,4 @@
+from .checkpoint import load_checkpoint
 from .padding import pad_to_multiple
 from .pretrained import DECODERS, Pretrained
 
@@ -22,6 +23,7 @@ __all__ = [
     "ARCHITECTURES",
     "DECODERS",
     "Pretrained",
+    "load_checkpoint",
     "pad_to_multiple",
     "register_architecture",
 ]

@@ -1,6 +1,6 @@
 # Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments
 
-**A solution to the Solar Filament Segmentation Challenge 2026**
+**3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup**
 
 Vedran Hrabar, Faculty of Electrical Engineering and Computing, University of Zagreb (vedran.hrabar@fer.unizg.hr)
 
@@ -8,6 +8,7 @@ Vedran Hrabar, Faculty of Electrical Engineering and Computing, University of Za
 - Code and weights: <https://github.com/vhrabar/solfire>
 - Kaggle notebook: <https://www.kaggle.com/code/vhrabar/solfire-final-pipeline>
 - Kaggle model (the same weights): <https://www.kaggle.com/models/vhrabar/filament-segmentation-2026>
+- Hugging Face (code and the same weights, without the dropped experiments): <https://huggingface.co/vhrabar/solfire>
 - Unlabelled GONG pretraining frames: <https://www.kaggle.com/dsv/21047890> (doi:10.34740/KAGGLE/DSV/21047890)
 
 This is the long form of the four-page report (`paper/main.tex`). It repeats the report's numbers and adds the detail the page limit removed: hyperparameter tables, efficiency measurements, fine-structure analysis and reproduction notes.

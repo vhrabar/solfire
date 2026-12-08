@@ -3,10 +3,12 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg?style=flat-square)](pyproject.toml)
 [![DOI](https://zenodo.org/badge/1318428092.svg)](https://doi.org/10.5281/zenodo.24232262)
+[![IEEE BigData Cup 2026: 3rd place](https://img.shields.io/badge/IEEE%20BigData%20Cup%202026-3rd%20place-blue?style=flat-square)](https://www.kaggle.com/competitions/filament-segmentation-2026)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-vhrabar%2Fsolfire-blue?style=flat-square)](https://huggingface.co/vhrabar/solfire)
 
-SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). It is the 3rd place (judged) solution to the
-[IEEE BigData Cup 2026 — Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026)
-challenge. One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
+**3rd place (judged), [IEEE BigData Cup 2026: Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026).**
+
+SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
 observations with several records, so each change is judged against a matching control on pooled out-of-fold maps.
 
 The `final` variant averages four networks from three encoder families (ResNet34, MiT-B2, HRNet-W32, the last also
@@ -238,7 +240,8 @@ uv run --group cuda-134 solfire predict \
 The calibration holds the cut-offs, TTA variants, fp16, barbs and the refiner; `fast`, `lite` and `tiny` work the same way
 with their own calibration. `notebook/Final pipeline.ipynb` does the same on Kaggle:
 [SOLFIRE Final Pipeline](https://www.kaggle.com/code/vhrabar/solfire-final-pipeline), with the weights attached as the
-[Kaggle model](https://www.kaggle.com/models/vhrabar/filament-segmentation-2026).
+[Kaggle model](https://www.kaggle.com/models/vhrabar/filament-segmentation-2026). The same code and weights, without the
+dropped experiments, are on the Hugging Face Hub as [vhrabar/solfire](https://huggingface.co/vhrabar/solfire).
 
 ### Reproduce the `final` preset from scratch
 
@@ -286,7 +289,7 @@ uv run --group cuda-134 python scripts/submit.py <checkpoints> --calibration <ca
 
 ## Weights
 
-`weights/final/` holds the shipped weights in float16 (plain files in the repository, about 430 MB in total) and one calibration per preset. Out-of-fold PQ is
+`weights/final/` holds the shipped weights in float16 (plain files in the repository, about 430 MB in total; also on the [Hugging Face Hub](https://huggingface.co/vhrabar/solfire)) and one calibration per preset. Out-of-fold PQ is
 without barbs; s/img is on an RTX 5070 Ti.
 
 | Preset  | Models                                                             | OOF PQ | s / img | Size   |
@@ -330,8 +333,8 @@ uv run --group cuda-134 pytest
 
 - Environment: `uv.lock` pins every package, including the torch build per hardware group ( [Setup](#setup));
   `requirements.txt` is its export and CI checks that they agree.
-- Weights: `weights/final/` (in the repository) and the Kaggle models `solfire-<preset>/1` are the same fp16 files, one
-  calibration JSON per preset.
+- Weights: `weights/final/` (in the repository), the Kaggle models `solfire-<preset>/1` and
+  [vhrabar/solfire](https://huggingface.co/vhrabar/solfire) on the Hugging Face Hub are the same fp16 files, one calibration JSON per preset.
 - Predicting the test set: `notebook/Final pipeline.ipynb` (`PRESET = "final"`, also on Kaggle as
   [solfire-final-pipeline](https://www.kaggle.com/code/vhrabar/solfire-final-pipeline)) loads those weights and writes the
   submission. It gives the same output as `solfire predict` on all 180 test images.
@@ -357,7 +360,7 @@ uv run --group cuda-134 pytest
   institution = {Faculty of Electrical Engineering and Computing, University of Zagreb},
   address     = {Zagreb, Croatia},
   year        = {2026},
-  note        = {A Solution to the Solar Filament Segmentation Challenge 2026},
+  note        = {3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup},
   url         = {https://github.com/vhrabar/solfire}
 }
 ```

@@ -389,7 +389,7 @@ class FilamentCropDataset(Dataset):
     uniformly, which would return empty sky most of the time.
 
     Subclasses change where crops are drawn (:meth:`sample_window`) and what is returned
-    as the target (:meth:`make_target`); :mod:`solfire.experiments.data` does both.
+    as the target (:meth:`make_target`).
     """
 
     def __init__(

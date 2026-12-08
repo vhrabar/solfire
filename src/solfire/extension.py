@@ -2,9 +2,8 @@
 The points where research code plugs into the command line.
 
 ``solfire`` runs the final method with :class:`Extension` itself, whose hooks change nothing.
-``solfire-lab`` (:mod:`solfire.experiments`) passes a subclass that adds the options, targets,
-objectives and commands of the experiments that were tried and dropped, so they stay runnable
-without the core knowing about any of them.
+A subclass can add options, targets, objectives and commands without the core knowing about
+them; the dropped experiments that used to do so are not part of this release.
 """
 
 import argparse
@@ -138,7 +137,9 @@ class Extension:
         :raises SystemExit: The calibration names a filter, which the final method does not use
         """
         if settings.get("filter"):
-            raise SystemExit("this calibration uses a learned instance filter, an experiment; run it with solfire-lab")
+            raise SystemExit(
+                "this calibration uses a learned instance filter, a dropped experiment that is not part of this release"
+            )
         return None
 
     def evaluation_filters(

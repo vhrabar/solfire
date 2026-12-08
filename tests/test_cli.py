@@ -13,19 +13,11 @@ from solfire.main import parse_args
 
 def run_isolated(code: str) -> str:
     """
-    Run ``code`` in a fresh interpreter, so no other test has imported the experiments yet.
+    Run ``code`` in a fresh interpreter, so no other test has changed the registries yet.
     :param code: Python source
     :return: Its standard output
     """
     return subprocess.run([sys.executable, "-c", code], check=True, capture_output=True, text=True).stdout.strip()
-
-
-def test_core_never_imports_the_experiments():
-    out = run_isolated(
-        "import sys, solfire.main, solfire.inference, solfire.training; "
-        "print(any(name.startswith('solfire.experiments') for name in sys.modules))"
-    )
-    assert out == "False"
 
 
 def test_core_trains_only_the_pretrained_unets():
@@ -47,5 +39,5 @@ def test_experiment_options_are_not_core_options(option, capsys):
 
 def test_core_refuses_a_learned_filter_calibration():
     assert Extension().instance_filter({"threshold": 0.5}) is None
-    with pytest.raises(SystemExit, match="solfire-lab"):
+    with pytest.raises(SystemExit, match="learned instance filter"):
         Extension().instance_filter({"filter": "runs/x.filter.pkl"})

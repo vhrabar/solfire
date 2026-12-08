@@ -1,8 +1,7 @@
 """
 The ``solfire`` command line: train, calibrate, evaluate and predict with the final method.
 
-``solfire-lab`` (:mod:`solfire.experiments.main`) is the same command line with the dropped
-experiments added through :class:`~solfire.extension.Extension`.
+Options and subcommands can be added through :class:`~solfire.extension.Extension`.
 """
 
 import argparse
@@ -149,7 +148,7 @@ def build_parser(extension: Extension = CORE) -> tuple[argparse.ArgumentParser, 
         help="continue from output-dir/last.pt where it left off instead of starting over; "
         "a no-op if it already reached --epochs",
     )
-    # the final models read the observations as they are; solfire-lab adds --preprocess
+    # the final models read the observations as they are
     train.set_defaults(preprocess="none")
 
     predict = subparsers.add_parser("predict", help="write predictions for the test observations")
@@ -342,7 +341,7 @@ def require_images(images_dir) -> Path:
     :return: ``images_dir``
     """
     if not Path(images_dir).is_dir():
-        raise SystemExit(f"{images_dir} does not exist; build it with `python scripts/experiments/preprocess.py`")
+        raise SystemExit(f"{images_dir} does not exist")
     return Path(images_dir)
 
 
@@ -822,7 +821,7 @@ def main(argv=None, extension: Extension = CORE) -> None:
     """
     Dispatch to the requested subcommand.
     :param argv: Arguments, or ``None`` for ``sys.argv``
-    :param extension: Adds options and subcommands; :mod:`solfire.experiments.main` passes the experiments'
+    :param extension: Adds options and subcommands
     :return: None
     """
     parser, commands = build_parser(extension)

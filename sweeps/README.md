@@ -1,8 +1,6 @@
 # Sweep specs
 
 The specs here train the final method; `scripts/sweep.py <spec>` runs each through `solfire`.
-Everything that was tried and dropped is in `experiments/` and runs through `solfire-lab`
-(see `src/solfire/experiments/README.md`).
 
 In order:
 

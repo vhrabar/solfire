@@ -146,7 +146,8 @@ not established. The same holds for `fast` over `lite` (+0.0028, −0.0003 to 0.
 
 ## What didn't work
 
-Changes that were tested and rejected, as pooled out-of-fold PQ after calibration against a control with the same
+The code of these experiments is not part of this release; it is kept on the `main` branch of the
+[GitHub repository](https://github.com/vhrabar/solfire). Changes that were tested and rejected, as pooled out-of-fold PQ after calibration against a control with the same
 setup. Rerun noise is about 0.0006 on average for the three-family ensemble (four comparisons that should have no
 effect) and 0.007 at most (one single-family five-model set), and ±0.001 for the crop refiner. A change is therefore
 adopted only if it beats its control by more than 0.002 after the full pipeline, with the nested score agreeing.
@@ -205,8 +206,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 ```
 
 `uv build` produces a wheel and sdist in `dist/`. Installing the package adds the `solfire` command
-(the same CLI as `python -m solfire.main`) and `solfire-lab`, the same CLI with the dropped
-experiments' options (`src/solfire/experiments/README.md`). `data/` and `runs/` are resolved against the source checkout
+(the same CLI as `python -m solfire.main`). `data/` and `runs/` are resolved against the source checkout
 when the package is imported from one, otherwise against the working directory; set `FILAMENT_PROJECT_ROOT` to
 override, or `FILAMENT_DATA_ROOT` to point at the data alone.
 
@@ -246,7 +246,8 @@ Place the data as in [Setup](#setup).
 
 ```bash
 # 1. SSL pretraining of the ResNet34 encoder on unlabelled GONG frames -> runs/ssl/mim-unetpp-r34/
-#    needs the unlabelled GONG H-alpha frames of the Kaggle dataset vhrabar/gong-solar-filaments,
+#    needs the unlabelled GONG H-alpha frames of the Kaggle dataset vhrabar/gong-solar-filaments
+#    (or fetch them from the NSO archive into runs/external/gong with scripts/fetch_gong.py),
 #    Training only: nothing external is used at inference.
 uv run --group cuda-134 python scripts/pretrain_mim.py --output runs/ssl/mim-unetpp-r34
 
@@ -306,14 +307,12 @@ src/solfire/         the package: the final method
   networks/          pretrained-encoder U-Net / U-Net++ (smp)
   training/          losses, engine, calibration, evaluation, crop refiner training
   inference/         tiling, TTA, prediction, crop refiner, barb growth, post-processing
-  experiments/       dropped experiments, runnable with `solfire-lab` (see its README.md)
-scripts/             sweeps, SSL pretraining, release and Kaggle upload, submission, ledger, notebook build
-  experiments/       data and analysis scripts of the dropped experiments
-sweeps/              specs of the final method's runs (JSON); experiments/ for the dropped ones
-tests/               unit tests; experiments/ for the dropped experiments
+scripts/             sweeps, GONG frame download, SSL pretraining, release and Kaggle upload, submission, ledger, notebook build
+sweeps/              specs of the final method's runs (JSON)
+tests/               unit tests
 weights/final/       shipped fp16 weights, refiners and one calibration per preset
 notebook/            Kaggle notebook (pipeline.py builds `Final pipeline.ipynb`)
-kaggle/              metadata for the Kaggle dataset, model and notebook
+kaggle/              metadata for the Kaggle model and notebook
 results/             submission.csv of each released preset on the 180 test observations
 paper/               the paper (LaTeX source, figures, the scripts behind its tables)
 docs/                submissions.csv (every Kaggle submission)

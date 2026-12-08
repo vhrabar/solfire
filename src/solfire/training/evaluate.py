@@ -135,7 +135,7 @@ def evaluate(sources, records, calibration, images_dir=TRAIN_IMAGES, filters=Non
     :param filters: ``(group_of, filters)``: per observation file its group, and per group an
         object whose ``keep(labels, n_labels, probabilities, image)`` says which instances to
         submit, fitted without that group; ``None`` for no filter. A calibration naming a learned
-        ``filter`` needs them (:func:`solfire.experiments.filter_fit.cross_validated_filters`)
+        ``filter`` needs them
     :param workers: Processes working in parallel
     :param refined_dir: Refined out-of-fold instances (``scripts/refine.py refine``); the
         instances are then assembled with the calibration's ``refiner`` block instead of
@@ -148,7 +148,7 @@ def evaluate(sources, records, calibration, images_dir=TRAIN_IMAGES, filters=Non
         if calibration.get("filter"):
             raise ValueError("a learned filter and the refiner are alternatives; the calibration has both")
     if calibration.get("filter") and filters is None:
-        raise ValueError("a calibration with a learned filter is scored with its cross-validated filters; use solfire-lab")
+        raise ValueError("a calibration with a learned filter is scored with its cross-validated filters")
     names = sorted(sources)
     group_of, group_filters = filters or ({}, {})
 

@@ -61,7 +61,6 @@ Dataset = "https://doi.org/10.1038/s41597-024-03876-y"
 
 [project.scripts]
 solfire = "solfire.main:main"
-solfire-lab = "solfire.experiments.main:main"
 
 [dependency-groups]
 dev = [

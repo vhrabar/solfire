@@ -2,7 +2,6 @@
 Objectives for the strongly imbalanced filament segmentation task.
 
 The final models train on BCE + soft Dice, and fine-tune with the Lovász hinge added.
-The objectives that were tried and dropped live in :mod:`solfire.experiments.losses`.
 """
 
 import numpy as np

@@ -28,7 +28,7 @@ def load_model(checkpoint_path, device) -> tuple[torch.nn.Module, dict]:
     if arch not in ARCHITECTURES:
         raise ValueError(
             f"unknown architecture {arch!r} in {checkpoint_path}, expected one of {sorted(ARCHITECTURES)}; "
-            "checkpoints of the experiments need solfire-lab"
+            "checkpoints of the dropped experiments are not supported in this release"
         )
     model = ARCHITECTURES[arch](**(checkpoint.get("model_config") or {}))
     model.load_state_dict(checkpoint["model_state"])
@@ -138,7 +138,7 @@ def predict_dataset(
     :param min_area: Drop instances with at most this many pixels
     :param min_score: Drop instances whose mean probability is below this
     :param instance_filter: An object whose ``keep(labels, n_labels, probabilities, image)`` decides which
-        instances to keep (the experiments' learned filter), or ``None``
+        instances to keep (a learned filter), or ``None``
     :param offset: Morphological steps applied to the thresholded mask
     :param category_id: Category assigned to every predicted instance
     :param save_masks_dir: Directory to write binary mask PNGs to, or ``None``

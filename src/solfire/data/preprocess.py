@@ -2,7 +2,7 @@
 Image preprocessing that is applied once and cached for later runs.
 
 The final models read the observations as they are (``none``). Other methods register
-themselves in :data:`PREPROCESSORS` (the experiments add ``clahe``); a checkpoint records
+themselves in :data:`PREPROCESSORS`; a checkpoint records
 the method it was trained on and inference reads the same cache.
 """
 
@@ -52,7 +52,7 @@ def preprocessed_dir(images_dir, method) -> Path:
     if method not in PREPROCESSORS:
         raise ValueError(
             f"unknown preprocessing {method!r}, expected one of {preprocessing_methods()}; "
-            "checkpoints of the experiments need the solfire-lab command"
+            "the dropped experiments are not part of this release"
         )
     source = Path(images_dir)
     return CACHE_ROOT / method / source.name

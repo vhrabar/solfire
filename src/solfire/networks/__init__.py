@@ -1,8 +1,8 @@
 from .padding import pad_to_multiple
 from .pretrained import DECODERS, Pretrained
 
-# name -> model class; checkpoints record the name. The experiments register their own
-# architectures here (solfire.experiments.register) so their checkpoints load as well.
+# name -> model class; checkpoints record the name. Other architectures can register
+# themselves here so their checkpoints load as well.
 ARCHITECTURES: dict[str, type] = {
     "pretrained": Pretrained,
 }

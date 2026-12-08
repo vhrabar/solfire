@@ -1,8 +1,5 @@
 """
 Parameter sweep over ``solfire train`` + ``calibrate``.
-
-Specs under ``sweeps/experiments/`` run through ``solfire-lab`` (``solfire.experiments.main``),
-the command line with the dropped experiments' options; the others through ``solfire``.
 """
 
 import argparse
@@ -336,8 +333,7 @@ def main() -> None:
     parser.add_argument(
         "--module",
         default=None,
-        help="command line module the runs start; default solfire.experiments.main for specs under "
-        "sweeps/experiments/, else solfire.main",
+        help="command line module the runs start; default solfire.main",
     )
     parser.add_argument(
         "--launcher",
@@ -354,8 +350,7 @@ def main() -> None:
 
     spec = load_spec(args.spec) if args.spec else {}
     if args.module is None:
-        experiment = args.spec is not None and "experiments" in args.spec.resolve().parent.parts
-        args.module = "solfire.experiments.main" if experiment else "solfire.main"
+        args.module = "solfire.main"
     for item in args.set:
         key, _, value = item.partition("=")
         spec.setdefault("base", {})[key] = parse_scalar(value)

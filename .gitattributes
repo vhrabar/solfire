@@ -8,7 +8,6 @@
 uv.lock              linguist-generated=true
 requirements.txt     linguist-generated=true
 "notebook/Final pipeline.ipynb" linguist-generated=true
-docs/index.html      linguist-generated=true
 
 # Final model weights are plain files in the repo
 weights/final/*.pt   binary

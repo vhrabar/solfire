@@ -247,7 +247,9 @@ Place the data as in [Setup](#setup).
 ```bash
 # 1. SSL pretraining of the ResNet34 encoder on unlabelled GONG frames -> runs/ssl/mim-unetpp-r34/
 #    needs the unlabelled GONG H-alpha frames of the Kaggle dataset vhrabar/gong-solar-filaments
-#    (or fetch them from the NSO archive into runs/external/gong with scripts/fetch_gong.py),
+#    (or fetch them from the NSO archive into runs/external/gong with scripts/fetch_gong.py, which needs
+#    the FITS to JPEG converter: git clone https://bitbucket.org/dataresearchlab/mleco-fits2jpegconvertor.git
+#    external/mleco-fits2jpegconvertor),
 #    Training only: nothing external is used at inference.
 uv run --group cuda-134 python scripts/pretrain_mim.py --output runs/ssl/mim-unetpp-r34
 
@@ -280,9 +282,6 @@ uv run --group cuda-134 solfire train --arch pretrained --decoder unetplusplus -
 
 # final-rubric metrics
 uv run --group cuda-134 solfire evaluate --checkpoint ...
-
-# predict the test set and submit it to Kaggle (credentials must be cached)
-uv run --group cuda-134 python scripts/submit.py <checkpoints> --calibration <calibration.json>
 ```
 
 ## Weights
@@ -307,16 +306,13 @@ src/solfire/         the package: the final method
   networks/          pretrained-encoder U-Net / U-Net++ (smp)
   training/          losses, engine, calibration, evaluation, crop refiner training
   inference/         tiling, TTA, prediction, crop refiner, barb growth, post-processing
-scripts/             sweeps, GONG frame download, SSL pretraining, release and Kaggle upload, submission, ledger, notebook build
+scripts/             sweeps, GONG frame download, SSL pretraining, crop refiner, weight release, notebook build
 sweeps/              specs of the final method's runs (JSON)
 tests/               unit tests
 weights/final/       shipped fp16 weights, refiners and one calibration per preset
 notebook/            Kaggle notebook (pipeline.py builds `Final pipeline.ipynb`)
-kaggle/              metadata for the Kaggle model and notebook
 results/             submission.csv of each released preset on the 180 test observations
-paper/               the paper (LaTeX source, figures, the scripts behind its tables)
-docs/                submissions.csv (every Kaggle submission)
-external/            submodule: FITS to JPEG converter for the GONG frames
+paper/               the paper (PDF, figures, the scripts behind its tables)
 ```
 
 ## Tests
@@ -328,7 +324,7 @@ uv run --group cuda-134 pytest
 ## Reproducibility
 
 - Environment: `uv.lock` pins every package, including the torch build per hardware group ( [Setup](#setup));
-  `requirements.txt` is its export and CI checks that they agree.
+  `requirements.txt` is its export.
 - Weights: `weights/final/` (in the repository) and the Kaggle models `solfire-<preset>/1` are the same fp16 files, one
   calibration JSON per preset.
 - Predicting the test set: `notebook/Final pipeline.ipynb` (`PRESET = "final"`, also on Kaggle as

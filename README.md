@@ -1,3 +1,20 @@
+---
+license: cc-by-nc-4.0
+library_name: pytorch
+pipeline_tag: image-segmentation
+language: en
+tags:
+  - solar-physics
+  - solar-filaments
+  - h-alpha
+  - gong
+  - magfilo
+  - instance-segmentation
+  - panoptic-quality
+  - segmentation-models-pytorch
+  - ensemble
+---
+
 # SOLFIRE: Solar Filament Instance Segmentation in GONG H-alpha
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -192,6 +209,14 @@ gain (best +0.0001) and barely raised thin-structure recall: it extended filamen
 The code is the installable Python package `solfire` (SOLar FIlament Refined Ensemble; source in
 `src/solfire/`). It requires Python 3.15.
 
+Get the repository, weights included, from the Hugging Face Hub (the `.pt` files are stored as large files, so
+`git clone` needs [git-lfs](https://git-lfs.com/) or the Xet client):
+
+```bash
+hf download vhrabar/solfire --local-dir solfire   # or: git clone https://huggingface.co/vhrabar/solfire
+cd solfire
+```
+
 With [uv](https://docs.astral.sh/uv/) (recommended), pick the dependency group that matches your hardware; this
 installs the package in editable mode together with the pinned torch stack:
 
@@ -286,7 +311,7 @@ uv run --group cuda-134 solfire evaluate --checkpoint ...
 
 ## Weights
 
-`weights/final/` holds the shipped weights in float16 (plain files in the repository, about 430 MB in total) and one calibration per preset. Out-of-fold PQ is
+`weights/final/` holds the shipped weights in float16 (about 430 MB in total) and one calibration per preset. Out-of-fold PQ is
 without barbs; s/img is on an RTX 5070 Ti.
 
 | Preset  | Models                                                             | OOF PQ | s / img | Size   |
@@ -369,9 +394,9 @@ It was used for:
 
 ## License
 
-- **Code:** MIT License. See [`LICENSE`](https://github.com/vhrabar/solfire/blob/main/LICENSE).
-- **Model weights:** CC BY-NC 4.0. See [`LICENSE-weights`](https://github.com/vhrabar/solfire/blob/main/LICENSE-weights).
-- **Paper (text and figures):** CC BY 4.0. See [`LICENSE-paper`](https://github.com/vhrabar/solfire/blob/main/LICENSE-paper).
+- **Code:** MIT License. See [`LICENSE`](LICENSE).
+- **Model weights:** CC BY-NC 4.0. See [`LICENSE-weights`](LICENSE-weights).
+- **Paper (text and figures):** CC BY 4.0. See [`LICENSE-paper`](LICENSE-paper).
 
 - **Pretraining frames:** published separately as [GONG Multi-Channel Data for Solar Filaments](https://doi.org/10.34740/KAGGLE/DSV/21047890) under its own terms.
 

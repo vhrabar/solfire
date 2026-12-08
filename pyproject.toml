@@ -35,7 +35,6 @@ classifiers = [
 requires-python = "==3.15.*"
 dependencies = [
     "numpy==2.5.4",
-    "kaggle==2.2.4",
     "matplotlib==3.11.2",
     "pycocotools==2.0.11",
     "tqdm==4.70.1",

@@ -18,7 +18,7 @@ cycler==0.12.1
 debugpy==1.8.22
 executing==2.3.0
 fastjsonschema==2.22.2
-filelock==4.2.7
+filelock==4.3.0
 fonttools==4.66.1
 fsspec==2026.9.0
 h11==0.16.0 ; sys_platform != 'emscripten'

@@ -1,6 +1,6 @@
 # Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments
 
-**A solution to the Solar Filament Segmentation Challenge 2026**
+**3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup**
 
 Vedran Hrabar, Faculty of Electrical Engineering and Computing, University of Zagreb (vedran.hrabar@fer.unizg.hr)
 

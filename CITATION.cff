@@ -5,8 +5,8 @@ title: "SOLFIRE: Solar Filament Refined Ensemble"
 abstract: >-
   Calibrated three-family ensemble (ResNet34, MiT-B2, HRNet-W32) with a crop
   refiner and label-free barb growth for segmenting solar filaments in GONG
-  H-alpha observations, submitted to the Solar Filament Segmentation
-  Challenge 2026.
+  H-alpha observations; the 3rd place (judged) solution to the Solar
+  Filament Segmentation Challenge 2026 (IEEE BigData Cup).
 authors:
   - family-names: Hrabar
     given-names: Vedran
@@ -38,7 +38,7 @@ preferred-citation:
     city: Zagreb
     country: HR
   year: 2026
-  notes: "A Solution to the Solar Filament Segmentation Challenge 2026"
+  notes: "3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup"
   url: "https://vhrabar.github.io/solfire-tech-report.pdf"
 
 references:

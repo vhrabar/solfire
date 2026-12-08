@@ -13,6 +13,27 @@ tags:
   - panoptic-quality
   - segmentation-models-pytorch
   - ensemble
+  - ieee-bigdata-cup-2026
+  - kaggle-competition
+model-index:
+  - name: SOLFIRE
+    results:
+      - task:
+          type: image-segmentation
+          name: Instance segmentation of solar filaments
+        dataset:
+          name: MAGFiLO 1.0 (IEEE BigData Cup 2026, Solar Filament Segmentation)
+          type: magfilo
+        metrics:
+          - type: panoptic_quality
+            value: 0.4668
+            name: PQ, out-of-fold over 1154 records (final preset)
+          - type: panoptic_quality
+            value: 0.40
+            name: PQ, public leaderboard (final preset)
+        source:
+          name: IEEE BigData Cup 2026, Solar Filament Segmentation (3rd place, judged)
+          url: https://www.kaggle.com/competitions/filament-segmentation-2026
 ---
 
 # SOLFIRE: Solar Filament Instance Segmentation in GONG H-alpha
@@ -20,10 +41,11 @@ tags:
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg?style=flat-square)](pyproject.toml)
 [![DOI](https://zenodo.org/badge/1318428092.svg)](https://doi.org/10.5281/zenodo.24232262)
+[![IEEE BigData Cup 2026: 3rd place](https://img.shields.io/badge/IEEE%20BigData%20Cup%202026-3rd%20place-blue?style=flat-square)](https://www.kaggle.com/competitions/filament-segmentation-2026)
 
-SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). It is the 3rd place (judged) solution to the
-[IEEE BigData Cup 2026 — Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026)
-challenge. One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
+**3rd place (judged), [IEEE BigData Cup 2026: Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026).**
+
+SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
 observations with several records, so each change is judged against a matching control on pooled out-of-fold maps.
 
 The `final` variant averages four networks from three encoder families (ResNet34, MiT-B2, HRNet-W32, the last also
@@ -377,7 +399,7 @@ uv run --group cuda-134 pytest
   institution = {Faculty of Electrical Engineering and Computing, University of Zagreb},
   address     = {Zagreb, Croatia},
   year        = {2026},
-  note        = {A Solution to the Solar Filament Segmentation Challenge 2026},
+  note        = {3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup},
   url         = {https://github.com/vhrabar/solfire}
 }
 ```

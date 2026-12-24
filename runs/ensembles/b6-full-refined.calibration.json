@@ -37,6 +37,5 @@
     "min_score": 0.28,
     "pq": 0.4637371024603386,
     "nested_pq": 0.46282797088536076
-  },
-  "restored": "cv15-hrnet-fine-oof-refined with the three runs/full checkpoints (fp32, before the fp16 file)"
+  }
 }

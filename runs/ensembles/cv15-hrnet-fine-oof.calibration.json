@@ -34,6 +34,5 @@
     "runs/finetune_hrnet/c03_lovasz-hrnet32-fold2_seed1/best.pt",
     "runs/finetune_hrnet/c04_lovasz-hrnet32-fold3_seed1/best.pt",
     "runs/finetune_hrnet/c05_lovasz-hrnet32-fold4_seed1/best.pt"
-  ],
-  "restored": "cut-offs, pq, tp/fp/fn exact (= lite top level; transcript pq 0.4593577008474277, members finetune/finetune_mitb2/finetune_hrnet)"
+  ]
 }

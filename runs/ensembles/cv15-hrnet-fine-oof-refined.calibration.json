@@ -35,7 +35,6 @@
     "runs/finetune_hrnet/c04_lovasz-hrnet32-fold3_seed1/best.pt",
     "runs/finetune_hrnet/c05_lovasz-hrnet32-fold4_seed1/best.pt"
   ],
-  "restored": "refiner block exact (= lite); 5 fold refiners runs/refiner/r34",
   "refiner": {
     "checkpoints": [
       "runs/refiner/r34/fold0.pt",

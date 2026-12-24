@@ -38,7 +38,6 @@
     "runs/finetune_ssl/c04_lovasz-ssl-r34-fold3_seed1/best.pt",
     "runs/finetune_ssl/c05_lovasz-ssl-r34-fold4_seed1/best.pt"
   ],
-  "restored": "pq exact (transcript); threshold/offset/min_score from final (refiner proposal cut 0.35 / -1); tp/fp/fn unknown; member order as printed (mitb2, hrnet, zoom, ssl); refiner cut 0.45 / 0.28, pq 0.4700 and nested 0.4691 rounded (paper Table 3)",
   "refiner": {
     "checkpoints": [
       "runs/refiner/zoom-ssl-tta-rt/fold0.pt",

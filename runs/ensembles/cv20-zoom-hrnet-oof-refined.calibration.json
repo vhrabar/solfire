@@ -40,7 +40,6 @@
     "runs/finetune_zoom_hrnet/c04_zoom-hrnet32-fold3_seed1/best.pt",
     "runs/finetune_zoom_hrnet/c05_zoom-hrnet32-fold4_seed1/best.pt"
   ],
-  "restored": "refiner pq exact (transcript evaluate 2026-11-05: 0.46589240255414466, TP 5358 FP 2286); cut 0.5 / 0.28 from final.md; nested_pq rounded (0.4653, paper Table 3)",
   "refiner": {
     "checkpoints": [
       "runs/refiner/zoom/fold0.pt",

@@ -40,7 +40,7 @@
 \begin{document}
 
 \title[A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments]{Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments}
-\subtitle{A Solution to the Solar Filament Segmentation Challenge 2026}
+\subtitle{Third-Place Solution to the Solar Filament Segmentation Challenge 2026}
 
 
 \author{Vedran Hrabar}
@@ -52,7 +52,7 @@
 \email{vedran.hrabar@fer.unizg.hr}
 
 \begin{abstract}
-    This report describes a solution to the Solar Filament Segmentation Challenge~2026, a Kaggle competition on automatic segmentation of solar filaments in GONG H-alpha observations.
+    This report describes the third-place solution to the Solar Filament Segmentation Challenge~2026, an IEEE Big DataCup competition on automatic segmentation of solar filaments in GONG H-alpha observations.
     On the training labels, one annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34.
     Post-processing is calibrated on pooled out-of-fold maps, apart from one cut set by leaderboard probes, and each change is compared against a matching control.
     In the \texttt{final} variant, four networks from three encoder families (ResNet34, MiT-B2 and HRNet-W32, the last also at twice the input resolution) produce a probability map.
@@ -74,7 +74,7 @@
     The challenge, launched on July~10,~2026, is organized by the Earth-Space AI Research (ESAIR) Lab\footnote{\href{https://www.esairlab.com/home}{www.esairlab.com/}}.
     This challenge utilizes the MAGFiLO dataset for evaluation of the segmentation algorithms~\cite{ahmadzadeh2024dataset}.
 
-    The solution\footnote{Code and weights: \url{https://github.com/vhrabar/solfire}} makes four contributions.
+    The solution~\cite{hrabar_2026_24236505}\footnote{Code and weights: \url{https://github.com/vhrabar/solfire}} makes four contributions.
     An ensemble of three encoder families is trained on annotator-averaged targets.
     A crop refiner redraws each proposal and predicts the IoU it will earn, raising out-of-fold PQ from 0.4594 to 0.4637 on the 15-model ensemble (Table~\ref{tab:progression}).
     Barbs are grown from the image without labels.
@@ -112,6 +112,8 @@
 
     \begin{figure*}[t]
         \centering
+        % for arXiv's broken rendering
+        % \includegraphics[width=\textwidth,trim=4pt 4pt 4pt 4pt,clip]{figures/pipeline-standalone.pdf}
         \input{figures/pipeline}
         \caption{Pipeline of the \texttt{final} variant.
         Dashed arrows carry training outputs into inference.}\label{fig:pipeline}

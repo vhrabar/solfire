@@ -12,9 +12,9 @@ authors:
     given-names: Vedran
     email: vedran.hrabar@fer.unizg.hr
     affiliation: "Faculty of Electrical Engineering and Computing, University of Zagreb"
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.24232262
-date-released: 2026-11-14
+date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/vhrabar/solfire"
 url: "https://github.com/vhrabar/solfire"

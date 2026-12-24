@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "solfire"
-version = "1.0.0"
+version = "1.1.0"
 description = "SOLFIRE: SOLar FIlament Refined Ensemble — instance segmentation of solar filaments in GONG H-alpha observations; 3rd place (judged), IEEE BigData Cup 2026 Solar Filament Segmentation"
 readme = "README.md"
 license = "MIT"

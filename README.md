@@ -1,12 +1,18 @@
+<div align="center">
+
 # SOLFIRE: Solar Filament Instance Segmentation in GONG H-alpha
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg?style=flat-square)](pyproject.toml)
-[![DOI](https://zenodo.org/badge/1318428092.svg)](https://doi.org/10.5281/zenodo.24232262)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.39455-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.39455)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Python 3.15](https://img.shields.io/badge/python-3.15-blue?style=flat-square)](pyproject.toml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24232262-blue?style=flat-square)](https://doi.org/10.5281/zenodo.24232262)
 [![IEEE BigData Cup 2026: 3rd place](https://img.shields.io/badge/IEEE%20BigData%20Cup%202026-3rd%20place-blue?style=flat-square)](https://www.kaggle.com/competitions/filament-segmentation-2026)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-vhrabar%2Fsolfire-blue?style=flat-square)](https://huggingface.co/vhrabar/solfire)
 
 **3rd place (judged), [IEEE BigData Cup 2026: Solar Filament Segmentation](https://www.kaggle.com/competitions/filament-segmentation-2026).**
+
+</div>
 
 SOLFIRE segments solar filaments in GONG H-alpha full-disk observations (MAGFiLO 1.0). One annotator scored against another reaches a Panoptic Quality (PQ) of only 0.34 on the 296 training
 observations with several records, so each change is judged against a matching control on pooled out-of-fold maps.
@@ -354,14 +360,15 @@ uv run --group cuda-134 pytest
 ## Citation
 
 ```bibtex
-@techreport{hrabar2026solfire,
-  title       = {Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments},
-  author      = {Hrabar, Vedran},
-  institution = {Faculty of Electrical Engineering and Computing, University of Zagreb},
-  address     = {Zagreb, Croatia},
-  year        = {2026},
-  note        = {3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup},
-  url         = {https://github.com/vhrabar/solfire}
+@misc{hrabar2026solfire,
+      title={Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments},
+      author={Vedran Hrabar},
+      year={2026},
+      eprint={2612.39455},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      doi={10.48550/arXiv.2612.39455},
+      url={https://arxiv.org/abs/2612.39455},
 }
 ```
 

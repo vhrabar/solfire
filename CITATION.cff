@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or its weights, please cite the technical report below."
+message: "If you use this software or its weights, please cite the paper below."
 type: software
 title: "SOLFIRE: Solar Filament Refined Ensemble"
 abstract: >-
@@ -26,20 +26,22 @@ keywords:
   - panoptic quality
 
 preferred-citation:
-  type: report
+  type: generic
   title: "Beyond Annotator Agreement: A Calibrated Three-Family Ensemble with Crop Refinement for Solar Filaments"
   authors:
     - family-names: Hrabar
       given-names: Vedran
       email: vedran.hrabar@fer.unizg.hr
       affiliation: "Faculty of Electrical Engineering and Computing, University of Zagreb"
-  institution:
-    name: "Faculty of Electrical Engineering and Computing, University of Zagreb"
-    city: Zagreb
-    country: HR
   year: 2026
+  doi: 10.48550/arXiv.2612.39455
+  url: "https://arxiv.org/abs/2612.39455"
+  repository: "https://arxiv.org/abs/2612.39455"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.39455"
+      description: "arXiv preprint (cs.CV)"
   notes: "3rd place (judged) solution to the Solar Filament Segmentation Challenge 2026, IEEE BigData Cup"
-  url: "https://vhrabar.github.io/solfire-tech-report.pdf"
 
 references:
   - type: generic
@@ -99,7 +101,7 @@ references:
     start: 1031
     year: 2024
     doi: 10.1038/s41597-024-03876-y
-  - type: dataset
+  - type: data
     title: "GONG Multi-Channel Data for Solar Filaments"
     authors:
       - family-names: Hrabar

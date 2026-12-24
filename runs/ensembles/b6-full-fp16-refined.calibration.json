@@ -1,0 +1,51 @@
+{
+  "threshold": 0.375,
+  "offset": -1,
+  "min_area": 0,
+  "min_score": 0.675,
+  "pq": 0.4593577008474277,
+  "tp": 5278,
+  "fp": 2233,
+  "fn": 2921,
+  "at_edge": [
+    "min_area"
+  ],
+  "files": 707,
+  "records": 1154,
+  "tile": 512,
+  "overlap": 0.25,
+  "tta": true,
+  "checkpoints": [
+    "runs/full/c02_full-lovasz-r34_seed1/best.pt",
+    "runs/full/c04_full-lovasz-mitb2_seed1/best.pt",
+    "runs/full/c06_full-lovasz-hrnet32_seed1/best.pt"
+  ],
+  "refiner": {
+    "checkpoints": [
+      "runs/refiner/r34/fold0.pt",
+      "runs/refiner/r34/fold1.pt",
+      "runs/refiner/r34/fold2.pt",
+      "runs/refiner/r34/fold3.pt",
+      "runs/refiner/r34/fold4.pt"
+    ],
+    "proposal_threshold": 0.375,
+    "proposal_offset": -1,
+    "threshold": 0.45,
+    "min_score": 0.28,
+    "pq": 0.4637371024603386,
+    "nested_pq": 0.46282797088536076
+  },
+  "note": "Three full-data models (ImageNet ResNet34, MiT-B2, HRNet-W32) with flip TTA, the crop refiner and barb growth. The cuts come from the pooled out-of-fold maps of the five-fold system of the same three families.",
+  "precision": "fp16",
+  "skip_dark": true,
+  "variants": [
+    "base"
+  ],
+  "barbs": {
+    "contrast": 0.05,
+    "ridge": 0.025,
+    "band": 20,
+    "min_ratio": 4.0,
+    "max_width": 4.0
+  }
+}
